@@ -1,5 +1,5 @@
 // Tempel URL deployment Web App Google Apps Script (akhiran /exec) di bawah ini.
-const GOOGLE_SCRIPT_URL = "PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfs8EzmntK3_t0VUs6g7sZDndAkN9iiObftUCWvpRLoFYQ2pTCvUsBFd-v1p6nGdnN1g/exec";
 
 document.querySelectorAll(".sheet-form").forEach(form => {
   form.addEventListener("submit", async event => {
