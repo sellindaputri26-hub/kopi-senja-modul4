@@ -9,9 +9,13 @@ Website one-page UMKM fiktif Kopi Senja menggunakan Bootstrap 5.3.
 - `apps-script/Code.gs`: backend Google Sheets.
 - `.github/workflows/pages.yml`: deployment otomatis.
 
-## GitHub Pages
-Workflow Actions akan menerbitkan website saat ada push ke branch `main`. Periksa tab Actions. URL setelah deployment sukses:
+## Aktifkan GitHub Pages
+Sebelum deployment pertama, buka repository **Settings → Pages → Build and deployment → Source**, pilih **GitHub Actions**. Simpan pengaturan tersebut. Setelah Pages aktif, workflow akan membangun dan menerbitkan website secara otomatis setiap ada push ke branch `main`.
+
+URL setelah deployment sukses:
 https://sellindaputri26-hub.github.io/kopi-senja-modul4/
+
+Pantau status pada tab **Actions**.
 
 ## Setup Google Sheets
 1. Buat Google Spreadsheet dan salin ID dari URL.
