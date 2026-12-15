@@ -33,3 +33,6 @@ Setelah deployment sukses, workflow otomatis mengambil screenshot halaman utama,
 
 ## Catatan data simulasi
 Alamat, nomor WhatsApp, harga paket, jam operasional, dan identitas Kopi Senja adalah data contoh untuk tugas, bukan informasi bisnis nyata. Google Maps diarahkan ke area Surabaya, bukan alamat gerai terverifikasi. Foto menu menggunakan URL eksternal Unsplash.
+
+
+Deployment check: GitHub Pages source is configured to use GitHub Actions.
