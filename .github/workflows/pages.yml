@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   deploy:
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -25,6 +27,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -32,3 +36,50 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  capture-screenshots:
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ needs.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Capture published website screenshots
+        run: |
+          mkdir -p screenshots
+          node <<'NODE'
+          const { chromium } = require("playwright");
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+            await page.goto(process.env.SITE_URL, { waitUntil: "networkidle", timeout: 90000 });
+            await page.screenshot({ path: "screenshots/01-homepage-full.png", fullPage: true });
+            for (const [selector, filename] of [
+              ["#acara", "02-formulir-pemesanan.png"],
+              ["#stall", "03-paket-stall.png"],
+              ["#menu", "04-daftar-menu.png"]
+            ]) {
+              await page.locator(selector).scrollIntoViewIfNeeded();
+              await page.screenshot({ path: "screenshots/" + filename });
+            }
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.goto(process.env.SITE_URL, { waitUntil: "networkidle", timeout: 90000 });
+            await page.screenshot({ path: "screenshots/05-tampilan-mobile.png", fullPage: true });
+            await browser.close();
+          })().catch(err => { console.error(err); process.exit(1); });
+          NODE
+      - name: Upload screenshots artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kopi-senja-website-screenshots
+          path: screenshots/
+          if-no-files-found: error
