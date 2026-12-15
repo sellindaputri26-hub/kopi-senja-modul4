@@ -37,8 +37,8 @@ function setupSheets() {
   ];
   definitions.forEach(([name, headers]) => {
     const sheet = ss.getSheetByName(name) || ss.insertSheet(name);
-    sheet.clear();
-    sheet.appendRow(headers);
+    // Jangan hapus data yang sudah ada jika setupSheets dijalankan ulang.
+    if (sheet.getLastRow() === 0) sheet.appendRow(headers);
     sheet.setFrozenRows(1);
   });
 }
